@@ -25,8 +25,9 @@ Uygulama http://localhost:3000 adresinde açılır. Container her başladığın
 
 ```sh
 docker compose exec web bin/rails console      # Rails konsolu
-docker compose exec web bin/rails test         # Testleri çalıştır
+docker compose exec web bundle exec rspec      # Testleri çalıştır
 docker compose exec web bin/rails db:migrate   # Migration'ları uygula
+docker compose exec web bin/rails db:seed      # Örnek kullanıcı ve ilanları yenile (şifre: password123)
 docker compose exec web bundle install         # Gemfile değişince gem'leri kur
 ```
 

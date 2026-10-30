@@ -1,0 +1,51 @@
+<%= form_with model: listing, class: "form" do |form| %>
+  <%= render "shared/form_errors", record: listing %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, required: true, maxlength: Listing::TITLE_MAX_LENGTH %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description, required: true, rows: 4, maxlength: Listing::DESCRIPTION_MAX_LENGTH %>
+    <small>En fazla <%= Listing::DESCRIPTION_MAX_LENGTH %> karakter.</small>
+  </div>
+
+  <div class="field">
+    <%= form.label :category %>
+    <%= form.select :category, Listing::CATEGORIES.map { |category| [ category_label(category), category ] },
+          { include_blank: "Seç…" }, required: true %>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <%= form.label :starts_at %>
+      <%= form.datetime_local_field :starts_at, required: true %>
+    </div>
+    <div class="field">
+      <%= form.label :ends_at %>
+      <%= form.datetime_local_field :ends_at, required: true %>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <%= form.label :location %>
+      <%= form.text_field :location, maxlength: Listing::LOCATION_MAX_LENGTH, placeholder: "Opsiyonel" %>
+    </div>
+    <div class="field">
+      <%= form.label :capacity %>
+      <%= form.number_field :capacity, required: true, in: Listing::CAPACITY_RANGE %>
+    </div>
+  </div>
+
+  <% if listing.persisted? %>
+    <div class="field">
+      <%= form.label :status %>
+      <%= form.select :status, Listing.statuses.keys.map { |status| [ status_label(status), status ] } %>
+    </div>
+  <% end %>
+
+  <%= form.submit listing.persisted? ? "Kaydet" : "Panoya as", class: "button button--primary" %>
+<% end %>

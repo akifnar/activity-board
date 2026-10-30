@@ -29,6 +29,8 @@ class Listing < ApplicationRecord
     completed: 3    # bitti
   }, validate: true
 
+  scope :upcoming, -> { open.where(ends_at: Time.current..) }
+
   validates :title, presence: true, length: { maximum: TITLE_MAX_LENGTH }
   validates :description, presence: true, length: { maximum: DESCRIPTION_MAX_LENGTH }
   validates :category, presence: true
@@ -41,6 +43,6 @@ class Listing < ApplicationRecord
     def ends_after_starts
       return if starts_at.blank? || ends_at.blank?
 
-      errors.add(:ends_at, "must be after the start time") if ends_at <= starts_at
+      errors.add(:ends_at, :before_start) if ends_at <= starts_at
     end
 end

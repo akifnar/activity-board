@@ -1,0 +1,21 @@
+<% content_for :title, "Giriş yap" %>
+
+<div class="narrow">
+  <h1>Giriş yap</h1>
+
+  <%= form_with url: session_path, class: "form" do |form| %>
+    <div class="field">
+      <%= form.label :email, "Email" %>
+      <%= form.email_field :email, required: true, autocomplete: "email", value: params[:email] %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Şifre" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+    </div>
+
+    <%= form.submit "Giriş yap", class: "button button--primary" %>
+  <% end %>
+
+  <p class="back-link">Hesabın yok mu? <%= link_to "Hesap aç", new_user_path %></p>
+</div>

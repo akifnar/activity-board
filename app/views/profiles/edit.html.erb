@@ -1,0 +1,13 @@
+<% content_for :title, "Profili düzenle" %>
+
+<div class="narrow">
+  <h1>Profili düzenle</h1>
+
+  <%= form_with model: @user, url: profile_path, method: :patch, class: "form" do |form| %>
+    <%= render "shared/form_errors", record: @user %>
+    <%= render "users/profile_fields", form: form %>
+    <%= form.submit "Kaydet", class: "button button--primary" %>
+  <% end %>
+
+  <p class="back-link"><%= link_to "← Profile dön", @user %></p>
+</div>

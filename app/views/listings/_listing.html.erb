@@ -1,0 +1,24 @@
+<article class="listing-card">
+  <div class="date-tab" aria-hidden="true">
+    <span class="date-tab__day"><%= l(listing.starts_at, format: "%-d") %></span>
+    <span class="date-tab__month"><%= l(listing.starts_at, format: "%b") %></span>
+  </div>
+
+  <div class="listing-card__body">
+    <p class="listing-card__category"><%= category_label(listing.category) %></p>
+    <h2 class="listing-card__title">
+      <%= link_to listing.title, listing, data: { turbo_frame: "_top" } %>
+    </h2>
+    <p class="listing-card__description"><%= truncate(listing.description, length: 110) %></p>
+
+    <dl class="meta">
+      <div><dt>Zaman</dt><dd><%= listing_time_range(listing) %></dd></div>
+      <% if listing.location.present? %>
+        <div><dt>Konum</dt><dd><%= listing.location %></dd></div>
+      <% end %>
+      <div><dt>Kontenjan</dt><dd><%= listing.capacity %> kişi</dd></div>
+    </dl>
+  </div>
+
+  <span class="stamp stamp--<%= listing.status %>"><%= status_label(listing.status) %></span>
+</article>

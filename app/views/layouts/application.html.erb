@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
   <head>
-    <title><%= content_for(:title) || "Bilkent Activities" %></title>
+    <title><%= [ content_for(:title), t("app_name") ].compact.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Bilkent Activities">
@@ -11,12 +11,13 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -24,6 +25,38 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <%= link_to root_path, class: "brand" do %>
+          Bilkent <em>Activities</em>
+        <% end %>
+
+        <nav class="site-nav" aria-label="Ana menü">
+          <% if logged_in? %>
+            <%= link_to "İlan ver", new_listing_path, class: "button button--primary" %>
+            <%= link_to "Profilim", current_user %>
+            <%= button_to "Çıkış", session_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Giriş yap", new_session_path %>
+            <%= link_to "Hesap aç", new_user_path, class: "button button--primary" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container site-main">
+      <% if notice.present? %>
+        <p class="flash flash--notice" role="status"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="flash flash--alert" role="alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <p class="container">Bilkent öğrencilerinin ilan panosu.</p>
+    </footer>
   </body>
 </html>

@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe Listing, type: :model do
-  let(:user) { User.create!(email: "owner@ug.bilkent.edu.tr", password: "secret123", department: "cs") }
+  let(:user) { User.create!(name: "Owner", email: "owner@ug.bilkent.edu.tr", password: "secret123", department: "cs") }
 
   def build_listing(**attributes)
     user.listings.new(

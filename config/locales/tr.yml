@@ -4,7 +4,6 @@ tr:
   flash:
     login_required: "Bunun için önce giriş yapmalısın."
     too_many_attempts: "Çok fazla deneme yaptın. Birkaç dakika sonra tekrar dene."
-    logged_in: "Tekrar hoş geldin!"
     logged_out: "Çıkış yaptın."
     invalid_login: "Email ya da şifre hatalı."
     signed_up: "Hesabın oluşturuldu, hoş geldin!"
@@ -12,8 +11,24 @@ tr:
     listing_created: "İlanın panoya asıldı."
     listing_updated: "İlan güncellendi."
     listing_deleted: "İlan silindi."
+    joined: "Katıldın!"
+    left: "İlandan ayrıldın."
+    cannot_leave: "Bitmiş bir ilandan ayrılamazsın."
 
   listing:
+    starts_today: "Bugün"
+    starts_tomorrow: "Yarın"
+    days_left: "%{count} gün kaldı"
+    groups:
+      active: "Aktif"
+      happening: "Gerçekleşiyor"
+      inactive: "Deaktif"
+      joined: "Katıldıklarım"
+    empty:
+      active: "Şu an aktif ilan yok."
+      happening: "Şu an gerçekleşen bir etkinlik yok."
+      inactive: "Deaktif ilan yok."
+      joined: "Henüz bir ilana katılmadın."
     categories:
       sports: "Spor"
       study: "Ders Çalışma"
@@ -37,6 +52,7 @@ tr:
       listing: "İlan"
     attributes:
       user:
+        name: "Ad Soyad"
         email: "Email"
         password: "Şifre"
         password_confirmation: "Şifre (tekrar)"
@@ -53,12 +69,24 @@ tr:
         location: "Konum"
         capacity: "Kontenjan"
         status: "Durum"
+        late_join_allowed: "Geç katılım"
     errors:
       models:
         listing:
           attributes:
             ends_at:
               before_start: "başlangıçtan sonra olmalı"
+            capacity:
+              below_participants: "%{count} katılımcıdan az olamaz"
+            status:
+              full: "kontenjan doluyken açık olamaz"
+        participation:
+          attributes:
+            base:
+              own_listing: "Kendi ilanına katılamazsın."
+              already_joined: "Bu ilana zaten katıldın."
+              full: "Bu ilanın kontenjanı doldu."
+              closed: "Bu ilana artık katılınamıyor."
 
   errors:
     format: "%{attribute} %{message}"

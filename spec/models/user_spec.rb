@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe User, type: :model do
   def build_user(**attributes)
-    User.new(email: "new@ug.bilkent.edu.tr", password: "secret123", department: "phys", **attributes)
+    User.new(name: "Test User", email: "new@ug.bilkent.edu.tr", password: "secret123", department: "phys", **attributes)
   end
 
   it "is valid with the required fields" do

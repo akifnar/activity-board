@@ -11,12 +11,12 @@ class ProfilesController < ApplicationController
     if @user.update(profile_params)
       redirect_to @user, notice: t("flash.profile_updated"), status: :see_other
     else
-      render :edit, status: :unprocessable_content
+      render_form_errors :edit, partial: "profiles/form", user: @user
     end
   end
 
   private
     def profile_params
-      params.expect(user: %i[department about])
+      params.expect(user: %i[name department about])
     end
 end

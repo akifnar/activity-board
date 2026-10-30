@@ -7,22 +7,21 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
 
     if @user.save
-      reset_session
-      session[:user_id] = @user.id
+      start_session(@user)
       redirect_to root_path, notice: t("flash.signed_up"), status: :see_other
     else
-      render :new, status: :unprocessable_content
+      render_form_errors :new, partial: "users/form", user: @user
     end
   end
 
   def show
     @user = User.find(params[:id])
-    @listings = @user.listings.order(starts_at: :desc)
+    load_listing_board(@user.listings.includes(:user))
   end
 
   private
     # activated and average_rating are managed by the app, never by the user
     def user_params
-      params.expect(user: %i[email password password_confirmation department about])
+      params.expect(user: %i[name email password password_confirmation department about])
     end
 end

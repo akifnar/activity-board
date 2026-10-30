@@ -9,6 +9,10 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <meta name="view-transition" content="same-origin">
+    <%# Without this Turbo draws its cached copy first and then the fresh page, so everything appears twice %>
+    <meta name="turbo-cache-control" content="no-preview">
+
     <%= yield :head %>
 
     <link rel="icon" href="/icon.png" type="image/png">
@@ -17,7 +21,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -35,10 +39,10 @@
           <% if logged_in? %>
             <%= link_to "İlan ver", new_listing_path, class: "button button--primary" %>
             <%= link_to "Profilim", current_user %>
-            <%= button_to "Çıkış", session_path, method: :delete, class: "link-button" %>
+            <%= button_to "Çıkış", logout_path, method: :delete, class: "link-button" %>
           <% else %>
-            <%= link_to "Giriş yap", new_session_path %>
-            <%= link_to "Hesap aç", new_user_path, class: "button button--primary" %>
+            <%= link_to "Giriş yap", login_path %>
+            <%= link_to "Hesap aç", signup_path, class: "button button--primary" %>
           <% end %>
         </nav>
       </div>

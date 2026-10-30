@@ -61,6 +61,9 @@ group :development, :test do
 
   # RSpec test framework for Rails [https://github.com/rspec/rspec-rails]
   gem "rspec-rails", "~> 8.0"
+
+  # Fake data for db/seeds.rb [https://github.com/faker-ruby/faker]
+  gem "faker", "~> 3.8"
 end
 
 group :development do

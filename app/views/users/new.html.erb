@@ -1,31 +1,16 @@
 <% content_for :title, "Hesap aç" %>
 
-<div class="narrow">
-  <h1>Hesap aç</h1>
+<div class="auth">
+  <div class="auth__intro">
+    <p class="hero__greeting reveal">Aramıza hoş geldin!</p>
+    <h1 class="reveal" style="--i: 1">Panoya ilk ilanını as</h1>
+    <ul class="auth__points reveal" style="--i: 2">
+      <li>Maç, çalışma grubu ya da proje için ilan ver</li>
+      <li>Aklına yatan etkinliklere tek tıkla katıl</li>
+      <li>Yaklaşan etkinliklerini panonda gör</li>
+    </ul>
+    <p class="auth__switch reveal" style="--i: 3">Zaten hesabın var mı? <%= link_to "Giriş yap", login_path %></p>
+  </div>
 
-  <%= form_with model: @user, class: "form" do |form| %>
-    <%= render "shared/form_errors", record: @user %>
-
-    <div class="field">
-      <%= form.label :email %>
-      <%= form.email_field :email, required: true, autocomplete: "email" %>
-    </div>
-
-    <div class="field-row">
-      <div class="field">
-        <%= form.label :password %>
-        <%= form.password_field :password, required: true, autocomplete: "new-password" %>
-      </div>
-      <div class="field">
-        <%= form.label :password_confirmation %>
-        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
-      </div>
-    </div>
-
-    <%= render "users/profile_fields", form: form %>
-
-    <%= form.submit "Hesap aç", class: "button button--primary" %>
-  <% end %>
-
-  <p class="back-link">Zaten hesabın var mı? <%= link_to "Giriş yap", new_session_path %></p>
+  <%= render "users/form", user: @user %>
 </div>
